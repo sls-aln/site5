@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О Нас</title>
+    <link rel="stylesheet" href="styleОНас.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">ГЛАВНАЯ</a>
+        <a href="project.html">ПРОЕКТЫ</a>
+        <a href="WhyUs.html">ПОЧЕМУ МЫ</a>
+        <a href="CheckList.html">ЧЕК-ЛИСТ</a>
+        <a href="AboutUs.html">О НАС</a>
+        <a href="gif.html">ПОДАРОК</a>
+        <a href="Contacts.html">КОНТАКТЫ</a>
+        <button id="themeBtn" class="theme-btn">🌙</button>
+    </header>
+
+    <main>
+        <div class="main">
+            <div class="main_left">
+                <img src="i.webp" class="main_left_img">
+                <div class="main_left_1">студент(-ка) группы: Б-ММПМИ-24</div>
+            </div>
+            <div class="main_right">
+                <div class="main_right_1">Васильева Алина Георгиевна</div>
+                
+            </div>
+        </div>
+    </main>
+    <script>
+        const toggleBtn = document.getElementById('themeBtn');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            toggleBtn.textContent = '☀️';
+        } else {
+            toggleBtn.textContent = '🌙';
+        }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                toggleBtn.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                toggleBtn.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }); 
+    </script>
+</body>
+</html>

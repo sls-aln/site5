@@ -1,0 +1,123 @@
+:root {
+  --bg: #ffffff;
+  --text: #222222;
+  --main-bg: #b8a994;
+  --header-bg: #1f1e1e;
+  --header-text: #f0f8ff;
+  --card-bg: rgb(211, 197, 185);
+  --card-text: #000000;
+  --line-color: #000000;
+  --btn-up-bg: rgb(184, 169, 148);
+  --btn-up-text: #000000;
+  --btn-down-bg: #000000;
+  --btn-down-text: #dddddd;
+}
+
+body.dark-theme {
+  --bg: rgb(3, 3, 3);
+  --text: #f5f0e6;
+  --main-bg: #2b2723;
+  --header-bg: #0a0a0a;
+  --header-text: #f5f0e6;
+  --card-bg: #272421;
+  --card-text: #f5f0e6;
+  --line-color: #f5f0e6;
+  --btn-up-bg: #272421;
+  --btn-up-text: #f5f0e6;
+  --btn-down-bg: #0a0a09;
+  --btn-down-text: #f5f0e6;
+}
+
+body {
+  height: 1900px;
+  background-color: var(--bg);
+  color: var(--text);
+  padding: 20px;
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}   
+
+header {
+  width: 100%;
+  height: 90px;
+  background-color: var(--header-bg);
+  padding: 0 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center; 
+  justify-content: space-between;
+  margin: auto;
+  transition: background-color 0.3s;
+}
+
+header a {
+  text-decoration: none;
+  font-size: 16px;
+  font-family: 'Times New Roman', Times, serif;
+  color: var(--header-text);
+  white-space: nowrap;  
+  transition: opacity 0.2s;
+}
+
+header a:hover {
+  opacity: 0.7;
+}
+
+.theme-btn {
+  cursor: pointer;
+  font-size: 24px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.main {
+  width: 100%;
+  height: 800px;
+  background-color: var(--main-bg);
+  margin: auto;
+  display: flex;
+  transition: background-color 0.3s;
+}
+
+.main_left {
+  width: 40%;
+  height: 90%;
+  margin: auto;
+  margin-top: 100px;
+}
+
+.main_right {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+}
+
+.main_left_img {
+  width: 95%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.main_right_1{
+  width: 70%;
+  height: 20%;
+  margin: auto;
+  color: var(--text);
+  font-size: 70px;
+  font-family: 'Times New Roman', Times, serif; 
+}
+.main_left_1{
+  width: 800px; 
+  height: 50px;
+  font-size: 40px;
+  font-family: 'Times New Roman', Times, serif; 
+  color: var(--text);
+  margin: auto;
+  margin-top: 100px;
+}

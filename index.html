@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дизайн интерьера</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styleОНас.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">ГЛАВНАЯ</a>
+        <a href="project.html">ПРОЕКТЫ</a>
+        <a href="WhyUs.html">ПОЧЕМУ МЫ</a>
+        <a href="CheckList.html">ЧЕК-ЛИСТ</a>
+        <a href="AboutUs.html">О НАС</a>
+        <a href="gif.html">ПОДАРОК</a>
+        <a href="Contacts.html">КОНТАКТЫ</a>
+        <button id="themeBtn" class="theme-btn">🌙</button>
+    </header>
+    
+    <main>
+        <div class="main">
+            <div class="main_left">
+                <div class="main_left_1">СОЗДАДИМ ВАШЕ МЕСТО СИЛЫ С ПОМОЩЬЮ ДИЗАЙНА ИНТЕРЬЕРА</div>
+                <div class="main_left_2">За неделю подготовим 3 варианта эскизов на выбор</div>
+                <div class="main_left_3">
+                    <button class="button_up" id="consultationBtn">Получить бесплатную консультацию</button>
+                    <button class="button_down">Посмотреть истории клиентов</button>
+                </div>
+                <div class="main_left_4"></div>
+            </div>
+            <div class="main_right">
+                <img src="68f60fb745f67.jpg" class="main_right_img">
+                <div class="main_right_footer">
+                    <div class="main_right_2">Еженедельный отчет о проделанной работе</div>
+                    <div class="main_right_3">3 варианты сотрудничества на выбор</div>
+                    <div class="main_right_4">Создаем работы в стиле теплый минимализм</div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="site-footer">
+    <div class="footer-columns">
+        <div class="footer-column">
+            <h4>Компания</h4>
+            <a href="Главная.html">Главная</a>
+            <a href="оНас.html">О нас</a>
+            <a href="ПочемуМы.html">Почему мы</a>
+        </div>
+        <div class="footer-column">
+            <h4>Услуги</h4>
+            <a href="Проект.html">Проекты</a>
+            <a href="ЧекЛист.html">Чек-лист</a>
+            <a href="Подарок.html">Подарок</a>
+        </div>
+        <div class="footer-column">
+            <h4>Помощь</h4>
+            <a href="Контакты.html">Контакты</a>
+            <a href="#">Вопросы и ответы</a>
+            <a href="#">Политика конфиденциальности</a>
+        </div>
+        <div class="footer-column">
+            <h4>Связь</h4>
+            <a href="tel:+74112000000">+7 (4112) 00-00-00</a>
+            <a href="mailto:info@example.ru">info@example.ru</a>
+            <span>г. Якутск</span>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© Мой сайт. Все права защищены.</p>
+    </div>
+</footer>
+
+
+    <div id="authModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            
+            <div class="tab-header">
+                <button class="tab-btn active" data-tab="login-form">Вход</button>
+                <button class="tab-btn" data-tab="register-form">Регистрация</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email или логин</label>
+                    <input type="email" id="login-email" required placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" required placeholder="Введите пароль">
+                </div>
+                <button type="submit" class="auth-submit-btn">Войти</button>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <label for="reg-name">Имя</label>
+                    <input type="text" id="reg-name" required placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" required placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Пароль</label>
+                    <input type="password" id="reg-password" required placeholder="Придумайте пароль">
+                </div>
+                <button type="submit" class="auth-submit-btn">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modal-overlay confirm-overlay">
+        <div class="modal-content confirm-content">
+            <p id="confirmMessage" class="confirm-text">Вы уверены, что хотите отменить вход?</p>
+            <div class="confirm-actions">
+                <button id="confirmYesBtn" class="confirm-btn yes-btn">Да</button>
+                <button id="confirmNoBtn" class="confirm-btn no-btn">Нет</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('themeBtn');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            toggleBtn.textContent = '☀️';
+        } else {
+            toggleBtn.textContent = '🌙';
+        }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                toggleBtn.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                toggleBtn.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        const modal = document.getElementById('authModal');
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmMessage = document.getElementById('confirmMessage');
+        const consultationBtn = document.getElementById('consultationBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const forms = document.querySelectorAll('.auth-form');
+        const inputs = modal.querySelectorAll('input');
+        
+        let currentTab = 'login-form';
+
+        function hasUserData() {
+            let filled = false;
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    filled = true;
+                }
+            });
+            return filled;
+        }
+
+        function clearUserData() {
+            inputs.forEach(input => {
+                input.value = '';
+            });
+        }
+
+        function handleCloseAttempt() {
+            if (hasUserData()) {
+                if (currentTab === 'login-form') {
+                    confirmMessage.textContent = 'Вы уверены, что хотите отменить вход?';
+                } else {
+                    confirmMessage.textContent = 'Вы уверены, что хотите отменить регистрацию?';
+                }
+                confirmModal.classList.add('open');
+            } else {
+                modal.classList.remove('open');
+            }
+        }
+
+        consultationBtn.addEventListener('click', () => modal.classList.add('open'));
+        closeModalBtn.addEventListener('click', handleCloseAttempt);
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) handleCloseAttempt();
+        });
+
+        document.getElementById('confirmYesBtn').addEventListener('click', () => {
+            confirmModal.classList.remove('open');
+            modal.classList.remove('open');
+            clearUserData();
+        });
+
+        document.getElementById('confirmNoBtn').addEventListener('click', () => {
+            confirmModal.classList.remove('open');
+        });
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                forms.forEach(f => f.classList.remove('active'));
+
+                btn.classList.add('active');
+                currentTab = btn.getAttribute('data-tab');
+                document.getElementById(currentTab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
